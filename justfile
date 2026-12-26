@@ -24,6 +24,7 @@ test *ARGS:
 
 # The tests against one version: `just test-one remix`
 test-one version *ARGS:
+    mkdir -p .cache
     PYTHONPATH={{ version }} .venv/bin/python -m pytest -p no:cacheprovider --basetemp=.cache/pytest-{{ version }}-{{ env_var_or_default('ENVIRONMENT', 'development') }} {{ ARGS }}
 
 # One version with dj-bebop, built from the checkouts next to this one: `just test-bebop stock`
