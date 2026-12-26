@@ -11,7 +11,7 @@ Both have the same URLs and the same database migration, and pass the same tests
 | | stock | remix | library |
 |---|---|---|---|
 | Settings | `config/settings.py` | `django.toml` | [dj-toml-settings](https://github.com/adamghill/dj-toml-settings) |
-| Database | SQLite pragmas by hand | `sqlite_config(BASE_DIR)` | [dj-lite](https://github.com/adamghill/dj-lite) |
+| Database | SQLite pragmas by hand | `dj_lite.backend` | [dj-lite](https://github.com/adamghill/dj-lite) |
 | Models | `records/models.py` | type annotations | dj-typed-models (experimental) |
 | Views | `records/views.py` | `@render_html`, `@render_json` | [django-fbv](https://django-fbv.adamghill.com) |
 | Templates | `{% if %}`, `{% for %}` | `dj-if`, `dj-for` | [dj-angles](https://dj-angles.adamghill.com) |

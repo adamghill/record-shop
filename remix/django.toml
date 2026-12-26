@@ -37,6 +37,9 @@ STATICFILES_FINDERS = [
   "dj_cinch.finders.CompressorFinder",
 ]
 
+[tool.django.DATABASES.default]
+ENGINE = "dj_lite.backend"
+NAME = { "$path" = "db.sqlite3" }
 
 [tool.django.MAILERS.default]
 BACKEND = "django.core.mail.backends.console.EmailBackend"
