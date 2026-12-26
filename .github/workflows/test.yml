@@ -1,0 +1,43 @@
+name: test
+
+# The repo isn't public yet, so this runs only when started by hand (django-lib-conventions,
+# "A private repo's CI runs only when started by hand"). When it goes public, use the triggers and
+# `concurrency` from the template. The jobs' `if:` is already the template's; it doesn't skip a
+# run started by hand.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The versions Django 6.1 supports. Django itself comes from uv.lock.
+        python: ["3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }} # sets UV_PYTHON, which overrides .python-version
+      - name: Install from uv.lock
+        run: uv sync --locked
+      - name: Show versions
+        run: |
+          .venv/bin/python --version
+          .venv/bin/python -m django --version
+      - name: Test stock and remix
+        run: uvx --from rust-just just test
+
+  lint:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Install from uv.lock
+        run: uv sync --locked
+      - name: Lint
+        run: uvx --from rust-just just lint
