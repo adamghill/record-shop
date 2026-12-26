@@ -84,26 +84,14 @@ wheels = [
 
 [[package]]
 name = "dj-typed-models"
-version = "0.0.1"
-source = { editable = "../dj-typed-models" }
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "django", specifier = ">=5.2" }]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "django-stubs", specifier = ">=5.2" },
-    { name = "mypy" },
-    { name = "nox" },
-    { name = "pyright" },
-    { name = "pytest" },
-    { name = "pytest-django", specifier = ">=4.9" },
-    { name = "ruff" },
-    { name = "ty" },
-    { name = "tzdata" },
+sdist = { url = "https://files.pythonhosted.org/packages/42/09/15fd2b43b174795f955bb982c1383c04c8d2d1b99e5f4403429d494e866b/dj_typed_models-0.1.0.tar.gz", hash = "sha256:4bf76c6ce4ed766820ac7083935c5301ff12611305aebb03bccb2f02f411c0c7", size = 99967, upload-time = "2026-12-26T17:46:05.722Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fb/6a/4b87266c9c208c327daec0b86910443103691bd9cd85a095dc19e82ad99e/dj_typed_models-0.1.0-py3-none-any.whl", hash = "sha256:baaa240c2674f488b55c2886a2bce098f346974a5b3f7ddad75f10fd5b524a71", size = 23582, upload-time = "2026-12-26T17:46:04.584Z" },
 ]
 
 [[package]]
@@ -250,7 +238,7 @@ requires-dist = [
     { name = "dj-lite", specifier = ">=1.4.0" },
     { name = "dj-raincheck", specifier = ">=0.6.0" },
     { name = "dj-toml-settings" },
-    { name = "dj-typed-models", editable = "../dj-typed-models" },
+    { name = "dj-typed-models", specifier = ">=0.1.0" },
     { name = "django", specifier = ">=6.1,<6.2" },
     { name = "django-fbv" },
 ]
