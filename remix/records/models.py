@@ -1,6 +1,6 @@
 import datetime
 
-from dj_typed_models import Char, DateTime, ForeignKey, Integer, Text, TypedModel
+from dj_typed_models import Char, DateTime, ForeignKey, Text, TypedModel
 from django.db import models
 
 
@@ -20,7 +20,7 @@ class Artist(TypedModel, ordering=["name"]):
 class Record(TypedModel, ordering=["title"]):
     title: str
     artist: Artist = ForeignKey(related_name="records")
-    year: int | None = Integer(blank=True)
+    year: int | None = None
     format: Format = Format.VINYL
 
     def __str__(self) -> str:
