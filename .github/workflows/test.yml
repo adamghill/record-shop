@@ -1,11 +1,20 @@
 name: test
 
-# The repo isn't public yet, so this runs only when started by hand (django-lib-conventions,
-# "A private repo's CI runs only when started by hand"). When it goes public, use the triggers and
-# `concurrency` from the template. The jobs' `if:` is already the template's; it doesn't skip a
-# run started by hand.
+# Draft PRs don't run CI: steps are verified locally while in draft, and the full matrix runs
+# once a PR is marked ready for review (and on every later push), then again on main. A change to
+# docs only runs nothing.
 on:
-  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+
+# A new push to a PR cancels the PR's older run. Runs on main always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
