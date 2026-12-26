@@ -1,0 +1,16 @@
+{% extends "records/base.html" %}
+
+{% block content %}
+<h1>Record shop</h1>
+<ul class="records">
+  {% for record in records %}
+  <li>
+    <a href="{% url 'record_detail' record.pk %}">{{ record.title }}</a> by {{ record.artist }}
+    {% if record.year %}<span class="year">({{ record.year }})</span>{% endif %}
+    <span class="format">{{ record.get_format_display }}</span>
+  </li>
+  {% empty %}
+  <li>The crates are empty.</li>
+  {% endfor %}
+</ul>
+{% endblock content %}

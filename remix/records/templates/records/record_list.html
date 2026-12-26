@@ -1,0 +1,13 @@
+<dj-extends parent="records/base.html" />
+
+<dj-block name="content">
+<h1>Record shop</h1>
+<ul class="records">
+  <li dj-for="record in records">
+    <a href="{% url 'record_detail' record.pk %}">{{ record.title }}</a> by {{ record.artist }}
+    <span dj-if="record.year" class="year">({{ record.year }})</span>
+    <span class="format">{{ record.get_format_display }}</span>
+  </li>
+  <li dj-empty>The crates are empty.</li>
+</ul>
+</dj-block>

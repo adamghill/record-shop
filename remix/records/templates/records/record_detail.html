@@ -1,0 +1,19 @@
+<dj-extends parent="records/base.html" />
+
+<dj-block name="title">{{ record.title }}</dj-block>
+
+<dj-block name="content">
+<h1>{{ record.title }}</h1>
+<p>{{ record.artist }}, {{ record.year or 'year unknown' }}</p>
+
+<h2>Reviews</h2>
+<div dj-for="review in record.reviews.all">
+  <dj-records/review no-wrap />
+</div>
+<p dj-empty>No reviews yet.</p>
+
+<dj-form method="post" csrf>
+  {{ form.as_p }}
+  <button>Add review</button>
+</dj-form>
+</dj-block>

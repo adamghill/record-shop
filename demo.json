@@ -1,0 +1,7 @@
+[
+  {"model": "records.artist", "pk": 1, "fields": {"name": "Dizzy Gillespie"}},
+  {"model": "records.artist", "pk": 2, "fields": {"name": "Mary Lou Williams"}},
+  {"model": "records.record", "pk": 1, "fields": {"title": "Groovin' High", "artist": 1, "year": 1955, "format": "vinyl"}},
+  {"model": "records.record", "pk": 2, "fields": {"title": "Zodiac Suite", "artist": 2, "year": 1945, "format": "vinyl"}},
+  {"model": "records.record", "pk": 3, "fields": {"title": "Bootleg", "artist": 1, "year": null, "format": "tape"}}
+]
