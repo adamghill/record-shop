@@ -72,6 +72,28 @@ def test_detail_without_a_year(client, record):
     assert "Dizzy Gillespie, year unknown" in client.get(f"/records/{record.pk}/").text
 
 
+def test_more_by_this_artist(client, record):
+    url = f"/records/{record.pk}/"
+    assert "Nothing else in the crates." in client.get(url).text
+
+    other = Record.objects.create(title="Bootleg", artist=record.artist)
+    Record.objects.create(title="Zodiac Suite", artist=Artist.objects.create(name="Mary"))
+    html = client.get(url).text
+
+    assert f'<a href="/records/{other.pk}/">Bootleg</a>' in html
+    assert f'<a href="{url}">' not in html
+    assert "Zodiac Suite" not in html
+    assert "Nothing else in the crates." not in html
+
+    # Only the first three, by title
+    for title in ("Afro", "Anthropology", "Zebra"):
+        Record.objects.create(title=title, artist=record.artist)
+    html = client.get(url).text
+    assert html.count('<li><a href="/records/') == 3
+    assert "Bootleg" in html
+    assert "Zebra" not in html
+
+
 def test_missing_record(client):
     assert client.get("/records/1/").status_code == 404
 

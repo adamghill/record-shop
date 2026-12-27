@@ -29,6 +29,9 @@ class Record(models.Model):
     def __str__(self):
         return self.title
 
+    def more_by_artist(self, limit):
+        return self.artist.records.exclude(pk=self.pk)[:limit]
+
 
 class Review(models.Model):
     record = models.ForeignKey(Record, on_delete=models.CASCADE, related_name="reviews")

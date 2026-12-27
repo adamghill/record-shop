@@ -26,6 +26,9 @@ class Record(TypedModel, ordering=["title"]):
     def __str__(self) -> str:
         return self.title
 
+    def more_by_artist(self, limit: int) -> models.QuerySet:
+        return self.artist.records.exclude(pk=self.pk)[:limit]
+
 
 class Review(TypedModel, ordering=["-created"]):
     record: Record = ForeignKey(related_name="reviews")

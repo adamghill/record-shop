@@ -6,5 +6,14 @@
 <h1>{{ record.title }}</h1>
 <p>{{ record.artist }}, {% if record.year %}{{ record.year }}{% else %}year unknown{% endif %}</p>
 
+<h2>More by this artist</h2>
+<ul>
+  {% for other in more %}
+  <li><a href="{% url 'record_detail' other.pk %}">{{ other.title }}</a></li>
+  {% empty %}
+  <li>Nothing else in the crates.</li>
+  {% endfor %}
+</ul>
+
 {% include "records/_reviews.html" %}
 {% endblock content %}

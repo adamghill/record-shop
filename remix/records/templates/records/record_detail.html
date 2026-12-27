@@ -6,5 +6,12 @@
 <h1>{{ record.title }}</h1>
 <p>{{ record.artist }}, {{ record.year or 'year unknown' }}</p>
 
+<h2>More by this artist</h2>
+<dj-call code="record.more_by_artist(limit=3)" as="more" />
+<ul>
+  <li dj-for="other in more"><a href="{% url 'record_detail' other.pk %}">{{ other.title }}</a></li>
+  <li dj-empty>Nothing else in the crates.</li>
+</ul>
+
 <dj-records/reviews />
 </dj-block>
