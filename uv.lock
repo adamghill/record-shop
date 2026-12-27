@@ -70,16 +70,16 @@ wheels = [
 
 [[package]]
 name = "dj-toml-settings"
-version = "0.6.0"
+version = "0.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "dj-typed-settings" },
+    { name = "django" },
     { name = "python-dateutil" },
     { name = "typeguard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/a2/fc6b710a670ca71479b3803862755e407d8134570a0a1d76e8e006f7cab9/dj_toml_settings-0.6.0.tar.gz", hash = "sha256:272327d297f7c700f75c29a51a46cd2df041264d79c5b34fc459c0811288b5a3", size = 10795, upload-time = "2026-02-26T11:41:40.268Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f9/a4/cf26060f62c4c989a6c97bd93069d181374c0a0131da9e667b63be3d7b48/dj_toml_settings-0.8.0.tar.gz", hash = "sha256:17daebd056c96c74f94d2bcdef8f1ac938c7a833e5da00531f301510c7b697d1", size = 15325, upload-time = "2026-12-27T00:36:30.527Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/84/ce7800761dc3414bb8321d8ba093efad674a05d92ae7ac4cf20c07380fba/dj_toml_settings-0.6.0-py3-none-any.whl", hash = "sha256:54ba79242d7af712856684d65ae047fbe4d13710c04cc7f0734473753e585a46", size = 12866, upload-time = "2026-02-26T11:41:38.82Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/77/676c8b42c3d177f4c494a64765c3e3db282b05fc6cb96e8068eccbbdba92/dj_toml_settings-0.8.0-py3-none-any.whl", hash = "sha256:0d4d0ae21c184ee5961c3102701d2aebb361a3dce92fc699b81863266aa6ee80", size = 18412, upload-time = "2026-12-27T00:36:29.299Z" },
 ]
 
 [[package]]
@@ -92,18 +92,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/42/09/15fd2b43b174795f955bb982c1383c04c8d2d1b99e5f4403429d494e866b/dj_typed_models-0.1.0.tar.gz", hash = "sha256:4bf76c6ce4ed766820ac7083935c5301ff12611305aebb03bccb2f02f411c0c7", size = 99967, upload-time = "2026-12-26T17:46:05.722Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fb/6a/4b87266c9c208c327daec0b86910443103691bd9cd85a095dc19e82ad99e/dj_typed_models-0.1.0-py3-none-any.whl", hash = "sha256:baaa240c2674f488b55c2886a2bce098f346974a5b3f7ddad75f10fd5b524a71", size = 23582, upload-time = "2026-12-26T17:46:04.584Z" },
-]
-
-[[package]]
-name = "dj-typed-settings"
-version = "0.3.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/0d/a0/96403fe78736b538a267aa287be8a44121d35c28126b48c3a7062d7a3214/dj_typed_settings-0.3.1.tar.gz", hash = "sha256:b96a4f6833e71c5ed1fea4ea91e5ea881a89f60792aa9438d9586396db433bf2", size = 117147, upload-time = "2026-02-23T03:47:48.678Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/d6/8d27f339bc07ef0e81cc28d38fc87a37ed179648c869d28b745c57de5d92/dj_typed_settings-0.3.1-py3-none-any.whl", hash = "sha256:b46775d4dff4c7b6741c397a9f4c90f87985e49e36a4f84fb7b8498737f4aeb2", size = 32000, upload-time = "2026-02-23T03:47:47.464Z" },
 ]
 
 [[package]]
