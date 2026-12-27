@@ -1,0 +1,10 @@
+<ajax-form>
+  <h2>Reviews</h2>
+  <dj-records/review dj-for="review in record.reviews.all" />
+  <p dj-empty>No reviews yet.</p>
+
+  <dj-form method="post" csrf>
+    {{ form.as_p }}
+    <button>Add review</button>
+  </dj-form>
+</ajax-form>

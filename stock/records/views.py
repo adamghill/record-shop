@@ -21,12 +21,16 @@ def record_json(request):
 def record_detail(request, pk):
     record = get_object_or_404(Record.objects.select_related("artist"), pk=pk)
     form = ReviewForm(request.POST or None)
+    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
     if request.method == "POST" and form.is_valid():
         form.instance.record = record
         review = form.save()
         # The visitor waits for this
         send_review_email(record.title, review.name)
-        return redirect("record_detail", pk=pk)
+        if not is_ajax:
+            return redirect("record_detail", pk=pk)
+        form = ReviewForm()
 
-    return render(request, "records/record_detail.html", {"record": record, "form": form})
+    template = "records/_reviews.html" if is_ajax else "records/record_detail.html"
+    return render(request, template, {"record": record, "form": form})
