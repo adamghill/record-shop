@@ -1,0 +1,14 @@
+<section id="reviews">
+  <h2>Reviews</h2>
+  {% for review in record.reviews.all %}
+  {% include "records/_review.html" %}
+  {% empty %}
+  <p>No reviews yet.</p>
+  {% endfor %}
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button>Add review</button>
+  </form>
+</section>

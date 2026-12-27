@@ -26,6 +26,11 @@ def record_detail(request, pk):
         review = form.save()
         # Sent after the response
         send_review_email.schedule(record.title, review.name)
-        return redirect("record_detail", pk=pk)
+        if not request.is_ajax:
+            return redirect("record_detail", pk=pk)
+        form = ReviewForm()
 
-    return {"record": record, "form": form}
+    context = {"record": record, "form": form}
+    if request.is_ajax:
+        context["TEMPLATE"] = "records/_reviews.html"
+    return context

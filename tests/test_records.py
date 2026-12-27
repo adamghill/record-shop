@@ -99,6 +99,37 @@ def test_invalid_review(client, record):
     assert mail.outbox == []
 
 
+def test_add_review_with_ajax(client, record):
+    url = reverse("record_detail", args=[record.pk])
+    data = {"name": "Ada", "rating": 4, "body": "Swings."}
+    response = client.post(url, data, headers={"X-Requested-With": "XMLHttpRequest"})
+
+    # Only the reviews and an empty form come back
+    assert response.status_code == 200
+    assert "Ada: 4/5" in response.text
+    assert "No reviews yet." not in response.text
+    assert 'value="Ada"' not in response.text
+    assert "csrfmiddlewaretoken" in response.text
+    assert "<html" not in response.text
+    assert "<h1" not in response.text
+    assert Review.objects.count() == 1
+    assert len(mail.outbox) == 1
+
+
+def test_invalid_review_with_ajax(client, record):
+    response = client.post(
+        f"/records/{record.pk}/",
+        {"name": "Ada", "rating": 4},
+        headers={"X-Requested-With": "XMLHttpRequest"},
+    )
+
+    assert response.status_code == 200
+    assert "This field is required." in response.text
+    assert 'value="Ada"' in response.text
+    assert "<html" not in response.text
+    assert not Review.objects.exists()
+
+
 def test_admin(admin_client, record):
     assert "Groovin&#x27; High" in admin_client.get("/admin/records/record/").text
     change = admin_client.get(f"/admin/records/record/{record.pk}/change/")
