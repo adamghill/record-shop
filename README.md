@@ -15,6 +15,7 @@ Both have the same URLs and the same database migration, and pass the same tests
 | Models | `records/models.py` | type annotations | [dj-typed-models](https://github.com/adamghill/dj-typed-models) (experimental) |
 | Views | `records/views.py` | `@render_html`, `@render_json` | [django-fbv](https://django-fbv.adamghill.com) |
 | Templates | `{% if %}`, `{% for %}` | `dj-if`, `dj-for` | [dj-angles](https://dj-angles.adamghill.com) |
+| More by this artist | model method called in the view | called in the template with `<dj-call>` | dj-angles |
 | Review form without a page reload | `static/js/reviews.js` | `<ajax-form>` | dj-angles |
 | CSS | two files | one combined file | [dj-cinch](https://github.com/adamghill/dj-cinch) |
 | Review email | sent during the request | sent after the response | [dj-raincheck](https://github.com/adamghill/dj-raincheck) |

@@ -33,4 +33,8 @@ def record_detail(request, pk):
         form = ReviewForm()
 
     template = "records/_reviews.html" if is_ajax else "records/record_detail.html"
-    return render(request, template, {"record": record, "form": form})
+    return render(
+        request,
+        template,
+        {"record": record, "form": form, "more": record.more_by_artist(limit=3)},
+    )
