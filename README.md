@@ -39,8 +39,8 @@ CSS is combined only when `DEBUG` is off, so `just serve` shows two files in bot
 ## With dj-bebop
 
 `just test-bebop stock` and `just test-bebop remix` run the same tests with
-[dj-bebop](https://github.com/adamghill/dj-bebop) installed. They need dj-bebop, dj-mint and
-dj-fresco checked out next to this repo, and Rust.
+[dj-bebop](https://github.com/adamghill/dj-bebop) installed. They need dj-bebop, dj-mint,
+dj-fresco and dj-encore checked out next to this repo, and Rust.
 
 ## License
 

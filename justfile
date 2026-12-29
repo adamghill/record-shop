@@ -29,7 +29,7 @@ test-one version *ARGS:
 
 # One version with dj-bebop, built from the checkouts next to this one: `just test-bebop stock`
 test-bebop version *ARGS:
-    uv pip install --quiet --no-deps --reinstall --target .cache/bebop ../dj-mint ../dj-fresco ../dj-bebop
+    uv pip install --quiet --no-deps --reinstall --target .cache/bebop ../dj-mint ../dj-fresco ../dj-encore ../dj-bebop
     ENVIRONMENT=bebop PYTHONPATH={{ version }}:.cache/bebop .venv/bin/python -m pytest -p no:cacheprovider --basetemp=.cache/pytest-{{ version }}-bebop {{ ARGS }}
 
 # What the remix changes
